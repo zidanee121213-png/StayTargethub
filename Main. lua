@@ -1,0 +1,55 @@
+-- StayTargetHub Main Script
+local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/shlexware/Orion/main/source")))()
+
+OrionLib:MakeNotification({
+    Name = "StayTargetHub",
+    Content = "Loaded Successfully!",
+    Time = 3
+})
+
+local Window = OrionLib:MakeWindow({
+    Name = "StayTarget Hub | Blox Fruits",
+    HidePremium = false,
+    SaveConfig = true,
+    ConfigFolder = "StayTargetHub"
+})
+
+-- FARM TAB
+local FarmTab = Window:MakeTab({
+    Name = "Farm",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+
+FarmTab:AddToggle({
+    Name = "Auto Farm Level",
+    Default = false,
+    Callback = function(Value)
+        _G.AutoFarmLevel = Value
+        while _G.AutoFarmLevel do
+            task.wait(1)
+            -- logic autofarm taruh sini
+        end
+    end
+})
+
+-- CHEST TAB
+local ChestTab = Window:MakeTab({
+    Name = "Chest",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+
+ChestTab:AddToggle({
+    Name = "Auto Chest Tween",
+    Default = false,
+    Callback = function(Value)
+        _G.AutoChest = Value
+        while _G.AutoChest do
+            task.wait(1)
+            -- chest tween logic taruh sini
+        end
+    end
+})
+
+OrionLib:Init()
